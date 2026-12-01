@@ -1,11 +1,11 @@
-FROM node:20-alpine AS dependencies
+FROM node:25-alpine AS dependencies
 
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY tools/minimatch-compat ./tools/minimatch-compat
 RUN npm ci
 
-FROM node:20-alpine AS builder
+FROM node:25-alpine AS builder
 
 WORKDIR /app
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -15,7 +15,7 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:25-alpine AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production
